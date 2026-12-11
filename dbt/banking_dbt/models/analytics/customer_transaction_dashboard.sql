@@ -1,0 +1,22 @@
+{{ config(materialized='table') }}
+
+SELECT
+    c.CUSTOMER_ID,
+    c.CUSTOMER_NAME,
+    c.EMAIL,
+    c.CITY,
+
+    COALESCE(s.TOTAL_ORDERS, 0) AS TOTAL_ORDERS,
+
+    COALESCE(s.TOTAL_ORDER_AMOUNT, 0) AS TOTAL_ORDER_AMOUNT,
+
+    COALESCE(s.AVERAGE_ORDER_AMOUNT, 0) AS AVERAGE_ORDER_AMOUNT,
+
+    COALESCE(s.COMPLETED_AMOUNT, 0) AS COMPLETED_AMOUNT,
+
+    COALESCE(s.PENDING_ORDERS, 0) AS PENDING_ORDERS
+
+FROM {{ ref('dim_customers') }} c
+
+LEFT JOIN {{ ref('customer_spending_summary') }} s
+    ON c.CUSTOMER_ID = s.CUSTOMER_ID

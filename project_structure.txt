@@ -1,0 +1,144 @@
+.
+├── airflow
+│   ├── airflow.cfg
+│   ├── airflow.db
+│   ├── dags
+│   │   ├── __pycache__
+│   │   │   └── banking_pipeline.cpython-312.pyc
+│   │   └── banking_pipeline.py
+│   ├── logs
+│   │   ├── dag_id=banking_data_pipeline
+│   │   │   ├── run_id=manual__2026-12-08T08:59:25.145349+00:00
+│   │   │   └── run_id=manual__2026-12-08T09:15:44.186178+00:00
+│   │   └── dag_processor
+│   │       ├── 2026-12-08
+│   │       └── latest -> 2026-12-08
+│   ├── plugins
+│   └── simple_auth_manager_passwords.json.generated
+├── airflow_venv
+│   ├── bin
+│   │   ├── Activate.ps1
+│   │   ├── activate
+│   │   ├── activate-global-python-argcomplete
+│   │   ├── activate.csh
+│   │   ├── activate.fish
+│   │   ├── airflow
+│   │   ├── alembic
+│   │   ├── cadwyn
+│   │   ├── dotenv
+│   │   ├── email_validator
+│   │   ├── fastapi
+│   │   ├── get_objgraph
+│   │   ├── httpx
+│   │   ├── jsonschema
+│   │   ├── mako-render
+│   │   ├── markdown-it
+│   │   ├── natsort
+│   │   ├── normalizer
+│   │   ├── pip
+│   │   ├── pip3
+│   │   ├── pip3.12
+│   │   ├── pygmentize
+│   │   ├── python -> python3.12
+│   │   ├── python-argcomplete-check-easy-install-script
+│   │   ├── python3 -> python3.12
+│   │   ├── python3.12 -> /usr/bin/python3.12
+│   │   ├── register-python-argcomplete
+│   │   ├── slugify
+│   │   ├── sqlformat
+│   │   ├── tabulate
+│   │   ├── typer
+│   │   ├── undill
+│   │   ├── uvicorn
+│   │   ├── watchfiles
+│   │   ├── websockets
+│   │   └── wheel
+│   ├── include
+│   │   ├── python3.12
+│   │   └── site
+│   │       └── python3.12
+│   ├── lib
+│   │   └── python3.12
+│   │       └── site-packages
+│   ├── lib64 -> lib
+│   └── pyvenv.cfg
+├── data
+│   ├── processed
+│   └── raw
+│       └── customers.csv
+├── dbt
+│   ├── banking_dbt
+│   │   ├── README.md
+│   │   ├── analyses
+│   │   ├── dbt_project.yml
+│   │   ├── logs
+│   │   │   └── dbt.log
+│   │   ├── macros
+│   │   ├── models
+│   │   │   ├── analytics
+│   │   │   ├── example
+│   │   │   └── staging
+│   │   ├── seeds
+│   │   ├── snapshots
+│   │   ├── target
+│   │   │   ├── catalog.json
+│   │   │   ├── compiled
+│   │   │   ├── graph.gpickle
+│   │   │   ├── graph_summary.json
+│   │   │   ├── index.html
+│   │   │   ├── manifest.json
+│   │   │   ├── osi_document.json
+│   │   │   ├── partial_parse.msgpack
+│   │   │   ├── perf_info.json
+│   │   │   ├── run
+│   │   │   ├── run_results.json
+│   │   │   └── semantic_manifest.json
+│   │   └── tests
+│   └── logs
+│       └── dbt.log
+├── dbt_venv
+│   ├── bin
+│   │   ├── Activate.ps1
+│   │   ├── __pycache__
+│   │   │   └── daff.cpython-312.pyc
+│   │   ├── activate
+│   │   ├── activate.csh
+│   │   ├── activate.fish
+│   │   ├── cffi-gen-src
+│   │   ├── daff
+│   │   ├── daff.py
+│   │   ├── dbt
+│   │   ├── dbt-core-experimental-parser
+│   │   ├── dbt-state
+│   │   ├── deep
+│   │   ├── dotenv
+│   │   ├── idna
+│   │   ├── jsonschema
+│   │   ├── markdown-it
+│   │   ├── normalizer
+│   │   ├── pip
+│   │   ├── pip3
+│   │   ├── pip3.12
+│   │   ├── pybabel
+│   │   ├── pygmentize
+│   │   ├── python -> python3
+│   │   ├── python3 -> /usr/bin/python3
+│   │   ├── python3.12 -> python3
+│   │   ├── slugify
+│   │   ├── sqlformat
+│   │   └── tabulate
+│   ├── include
+│   │   └── python3.12
+│   ├── lib
+│   │   └── python3.12
+│   │       └── site-packages
+│   ├── lib64 -> lib
+│   └── pyvenv.cfg
+├── docker
+├── logs
+│   └── dbt.log
+├── project_structure.txt
+└── scripts
+    └── upload_customers.py
+
+53 directories, 89 files

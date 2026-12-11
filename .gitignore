@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dbt_venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+profiles.yml
+
+# dbt generated files
+dbt/banking_dbt/target/
+dbt/banking_dbt/logs/
+dbt/banking_dbt/dbt_packages/
+
+# Airflow generated files
+airflow/logs/
+airflow_venv/
+airflow/airflow.db
+
+# Project logs
+logs/
+*.log
+
+# System files
+.DS_Store
+
+# Sensitive Airflow files
+airflow/airflow.cfg
+airflow/simple_auth_manager_passwords.json.generated
+
+# Raw customer data
+data/raw/

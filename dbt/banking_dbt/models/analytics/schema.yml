@@ -1,0 +1,43 @@
+
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension containing customers with valid email addresses."
+    columns:
+      - name: CUSTOMER_ID
+        data_tests:
+          - unique
+          - not_null
+      - name: EMAIL
+        data_tests:
+          - not_null
+
+  - name: fact_transactions
+    description: "Transaction fact table containing transaction details and customer validation status."
+    columns:
+      - name: ORDER_ID
+        data_tests:
+          - unique
+          - not_null
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+      - name: TRANSACTION_VALIDATION_STATUS
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - VALID
+                  - INVALID
+
+  - name: customer_spending_summary
+    description: "Customer-wise spending, order counts, and completed transaction amounts."
+
+  - name: monthly_transaction_summary
+    description: "Monthly transaction metrics grouped by transaction month."
+
+  - name: customer_transaction_dashboard
+    description: "Consolidated customer and transaction summary for reporting and analytics."
+

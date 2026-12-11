@@ -1,0 +1,40 @@
+{{ config(materialized='table') }}
+
+SELECT
+    DATE_TRUNC('MONTH', ORDER_DATE) AS TRANSACTION_MONTH,
+
+    COUNT(ORDER_ID) AS TOTAL_ORDERS,
+
+    SUM(ORDER_AMOUNT) AS TOTAL_TRANSACTION_AMOUNT,
+
+    AVG(ORDER_AMOUNT) AS AVERAGE_TRANSACTION_AMOUNT,
+
+    SUM(
+        CASE
+            WHEN ORDER_STATUS = 'COMPLETED'
+            THEN ORDER_AMOUNT
+            ELSE 0
+        END
+    ) AS COMPLETED_AMOUNT,
+
+    SUM(
+        CASE
+            WHEN ORDER_STATUS = 'PENDING'
+            THEN ORDER_AMOUNT
+            ELSE 0
+        END
+    ) AS PENDING_AMOUNT,
+
+    SUM(
+        CASE
+            WHEN ORDER_STATUS = 'CANCELLED'
+            THEN ORDER_AMOUNT
+            ELSE 0
+        END
+    ) AS CANCELLED_AMOUNT
+
+FROM {{ ref('fact_transactions') }}
+
+WHERE TRANSACTION_VALIDATION_STATUS = 'VALID'
+
+GROUP BY DATE_TRUNC('MONTH', ORDER_DATE)
